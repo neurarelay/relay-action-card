@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.neurarelay.com/examples/mcp/blocked-call-conformance.v0.1.json",
+  "title": "MCP Blocked-Call Conformance Receipt v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_id", "tool_call", "policy_decision", "execution"],
+  "properties": {
+    "schema_id": { "const": "mcp-blocked-call-conformance.v0.1" },
+    "tool_call": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "args_hash"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "args_hash": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$" }
+      }
+    },
+    "policy_decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["decision", "reason_code", "policy_ref"],
+      "properties": {
+        "decision": { "enum": ["allow", "block", "escalate"] },
+        "reason_code": { "type": "string", "minLength": 1 },
+        "policy_ref": { "type": ["string", "null"] }
+      }
+    },
+    "execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dispatch_attempted", "handler_invoked", "disposition"],
+      "properties": {
+        "dispatch_attempted": { "type": "boolean" },
+        "handler_invoked": { "type": "boolean" },
+        "disposition": {
+          "enum": ["not_executed", "escalated", "executed", "failed_after_dispatch"]
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "policy_decision": { "properties": { "decision": { "const": "block" } } } } },
+      "then": {
+        "properties": {
+          "execution": {
+            "properties": {
+              "dispatch_attempted": { "const": false },
+              "handler_invoked": { "const": false },
+              "disposition": { "const": "not_executed" }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "policy_decision": { "properties": { "decision": { "const": "escalate" } } } } },
+      "then": {
+        "properties": {
+          "execution": {
+            "properties": {
+              "dispatch_attempted": { "const": false },
+              "handler_invoked": { "const": false },
+              "disposition": { "const": "escalated" }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

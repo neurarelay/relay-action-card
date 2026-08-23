@@ -7,7 +7,7 @@
     "node": ">=22.14.0"
   },
   "scripts": {
-    "check": "npm run verify:protocol-contract-mirror && npm test && npm run test:structured-result-trust-receipt && npm run test:recoverable-observer && npm run verify:structured-result-trust-receipt && npm run verify:recoverable-observer",
+    "check": "npm run verify:protocol-contract-mirror && npm test && npm run test:structured-result-trust-receipt && npm run test:recoverable-observer && npm run verify:structured-result-trust-receipt && npm run verify:recoverable-observer && npm run verify:mcp-blocked-call-conformance",
     "verify:protocol-contract-mirror": "node scripts/verify-protocol-contract-mirror.mjs",
     "example:relay": "node examples/core/resolve-action-card.mjs",
     "example:sdk": "node examples/sdk/resolve-action-card-sdk.mjs",
@@ -126,6 +126,7 @@
     "verify:shadow-agent-inventory-stop-receipt": "node scripts/verify-shadow-agent-inventory-stop-receipt.mjs",
     "verify:agent-action-firewall": "node scripts/verify-agent-action-firewall.mjs",
     "verify:mcp-risk-gate": "node scripts/verify-mcp-risk-gate.mjs",
+    "verify:mcp-blocked-call-conformance": "python3 -m unittest discover -s examples/mcp/blocked_call_conformance -p 'test_*.py'",
     "verify:commerceops-fire-drill": "node scripts/verify-commerceops-fire-drill.mjs",
     "verify:clinicops-synthetic": "node scripts/verify-clinicops-synthetic-proof.mjs",
     "verify:authority-path": "node scripts/verify-authority-path-proof.mjs",
