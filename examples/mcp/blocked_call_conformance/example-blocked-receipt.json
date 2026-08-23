@@ -1,0 +1,18 @@
+{
+  "schema_id": "mcp-blocked-call-conformance.v0.1",
+  "tool_call": {
+    "id": "call-blocked-1",
+    "name": "read_private_file",
+    "args_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "policy_decision": {
+    "decision": "block",
+    "reason_code": "filesystem_root_not_allowed",
+    "policy_ref": "policy:filesystem-root"
+  },
+  "execution": {
+    "dispatch_attempted": false,
+    "handler_invoked": false,
+    "disposition": "not_executed"
+  }
+}

@@ -19,6 +19,16 @@ Use these examples when your agent can reach real tools, records, messages, mone
 
 For the full pattern, read `../../docs/mcp-tool-call-governance-walkthrough.md`.
 
+## Blocked-Call Conformance Reference
+
+The [MCP Blocked-Call Conformance Kit](blocked_call_conformance/README.md) is a small, dependency-free Python reference for the lifecycle boundary that matters when a policy blocks a call: no dispatch, no handler invocation, and an explicit `not_executed` disposition. Run it with:
+
+```bash
+npm run verify:mcp-blocked-call-conformance
+```
+
+The reference is implementation-agnostic and does not call a real MCP server or claim upstream adoption.
+
 ## Current Access Boundary
 
 The open public developer path is still `POST /api/resolve`.

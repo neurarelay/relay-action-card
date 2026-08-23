@@ -47,7 +47,9 @@ Use the golden path before choosing a specialized route.
 
 ### MCP And Agent Frameworks
 
-Use [`examples/mcp/README.md`](examples/mcp/README.md) for direct MCP, OpenAI, Anthropic, Google ADK, Microsoft Agent Framework, and related runtime examples. These examples demonstrate integration boundaries; they do not establish official provider endorsement or production partnership.
+Use [`examples/mcp/README.md`](examples/mcp/README.md) for direct MCP, OpenAI, Anthropic, Google ADK, Microsoft Agent Framework, and related runtime examples. The [MCP Blocked-Call Conformance Kit](examples/mcp/blocked_call_conformance/README.md) adds a dependency-free Python reference for proving `not_executed` before the handler boundary. These examples demonstrate integration boundaries; they do not establish official provider endorsement or production partnership.
+
+The [MCP Risk Gate](docs/mcp-risk-gate.md) shows the broader synthetic pre-action authority path. Run `npm run proof:mcp-risk-gate -- --dry-run --json` and verify it with `npm run verify:mcp-risk-gate`.
 
 ### OpenClaw
 
